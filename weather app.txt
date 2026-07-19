@@ -1,0 +1,515 @@
+🟢 DOM
+🔥 1. querySelector()
+📌 ساختار
+document.querySelector("selector")
+💡 معنی
+
+اولین عنصر مطابق selector را پیدا می‌کند.
+
+🧪 مثال
+let cityInput = document.querySelector("#cityInput");
+🎯 کاربرد در پروژه
+گرفتن Input شهر
+گرفتن دکمه Search
+گرفتن Weather Box
+🔥 2. innerHTML
+📌 ساختار
+element.innerHTML = "..."
+💡 معنی
+
+محتوای داخل عنصر را تغییر می‌دهد.
+
+🧪 مثال
+weatherBox.innerHTML = "<h2>⏳ Loading...</h2>";
+🎯 کاربرد در پروژه
+نمایش Loading
+نمایش اطلاعات هوا
+نمایش خطا
+🔥 3. style
+📌 ساختار
+element.style.property = value
+💡 معنی
+
+تغییر استایل یک عنصر با جاوااسکریپت
+
+🧪 مثال
+weatherBox.style.backgroundColor = "red";
+🎯 کاربرد در پروژه
+تغییر رنگ با توجه به دما
+وسط‌چین کردن متن
+تنظیم فاصله داخلی
+🟢 Events
+🔥 4. click
+📌 ساختار
+element.addEventListener("click", function () {
+
+})
+🧪 مثال
+searchBtn.addEventListener("click", function () {
+    getWeather();
+});
+🎯 کاربرد
+
+اجرای جستجو با کلیک روی دکمه
+
+🔥 5. keydown
+📌 ساختار
+element.addEventListener("keydown", function(event){
+
+})
+💡 معنی
+
+وقتی کاربر کلیدی را فشار می‌دهد اجرا می‌شود.
+
+🧪 مثال
+cityInput.addEventListener("keydown", function(event){
+    if(event.key === "Enter"){
+        getWeather();
+    }
+});
+🎯 کاربرد
+
+جستجو با فشردن Enter
+
+🔥 6. event.key
+📌 ساختار
+event.key
+💡 معنی
+
+کلیدی که کاربر فشار داده را برمی‌گرداند.
+
+🧪 مثال
+event.key === "Enter"
+🟢 Function
+🔥 7. Function Declaration
+📌 ساختار
+function myFunction(){
+
+}
+🧪 مثال
+async function getWeather(){
+
+}
+🎯 کاربرد
+
+مرکز اصلی اجرای پروژه
+
+🔥 8. Function Call
+📌 ساختار
+functionName()
+🧪 مثال
+getWeather();
+🎯 کاربرد
+
+اجرای دریافت اطلاعات هوا
+
+🟢 Async JavaScript
+🔥 9. async
+📌 ساختار
+async function myFunction(){
+
+}
+💡 معنی
+
+این تابع می‌تواند از await استفاده کند.
+
+🧪 مثال
+async function getWeather(){
+
+}
+🔥 10. await
+📌 ساختار
+await promise
+💡 معنی
+
+صبر می‌کند تا Promise کامل شود.
+
+🧪 مثال
+let response = await fetch(url);
+🎯 کاربرد
+دریافت Geocoding Data
+دریافت Weather Data
+🔥 11. try...catch
+📌 ساختار
+try{
+
+}
+catch(error){
+
+}
+💡 معنی
+
+مدیریت خطاهای برنامه
+
+🧪 مثال
+try{
+
+}
+catch(error){
+    console.log(error);
+}
+🎯 کاربرد
+
+نمایش خطای دریافت اطلاعات
+
+🟢 Fetch API
+🔥 12. fetch()
+📌 ساختار
+fetch(url)
+💡 معنی
+
+ارسال درخواست HTTP به سرور
+
+🧪 مثال
+let response = await fetch(weatherUrl);
+🎯 کاربرد
+دریافت مختصات شهر
+دریافت اطلاعات آب و هوا
+🔥 13. response.json()
+📌 ساختار
+response.json()
+💡 معنی
+
+تبدیل JSON دریافتی به Object جاوااسکریپت
+
+🧪 مثال
+let weatherData = await weatherResponse.json();
+🟢 Objects
+🔥 14. Object Property Access
+📌 ساختار
+object.property
+
+یا
+
+object.property.property
+🧪 مثال
+weatherData.current.temperature_2m
+geoData.results[0].latitude
+🎯 کاربرد
+
+خواندن داده‌های API
+
+🔥 15. Nested Objects
+📌 ساختار
+object.property.property.property
+🧪 مثال
+weatherData.current.relative_humidity_2m
+🟢 Arrays
+🔥 16. Array Index
+📌 ساختار
+array[index]
+💡 معنی
+
+دسترسی به عضو مشخصی از آرایه
+
+🧪 مثال
+geoData.results[0]
+🎯 کاربرد
+
+گرفتن اولین شهر پیدا شده
+
+🔥 17. length
+📌 ساختار
+array.length
+💡 معنی
+
+تعداد اعضای آرایه را برمی‌گرداند.
+
+🧪 مثال
+geoData.results.length
+🎯 کاربرد
+
+بررسی وجود شهر
+
+🟢 Conditions
+🔥 18. if
+📌 ساختار
+if(condition){
+
+}
+🧪 مثال
+if(city === ""){
+    return;
+}
+🎯 کاربرد
+
+بررسی خالی بودن Input
+
+🔥 19. if...else
+📌 ساختار
+if(){
+
+}
+else{
+
+}
+🧪 مثال
+if(temp >= 30){
+    weatherBox.style.backgroundColor = "red";
+}
+else{
+    weatherBox.style.backgroundColor = "lightblue";
+}
+🔥 20. else if
+📌 ساختار
+if(){
+
+}
+else if(){
+
+}
+🧪 مثال
+if(weatherCode === 0){
+    weatherStatus = "☀️ Clear Sky";
+}
+else if(weatherCode === 61){
+    weatherStatus = "🌧️ Rain";
+}
+🎯 کاربرد
+
+تبدیل Weather Code به متن قابل فهم
+
+🔥 21. Logical NOT (!)
+📌 ساختار
+!value
+💡 معنی
+
+برعکس کردن مقدار Boolean
+
+🧪 مثال
+if(!geoData.results)
+🎯 کاربرد
+
+بررسی وجود داشتن نتایج شهر
+
+🔥 22. Logical OR (||)
+📌 ساختار
+condition1 || condition2
+💡 معنی
+
+اگر یکی از شرط‌ها درست باشد، مقدار true برمی‌گرداند.
+
+🧪 مثال
+if(!geoData.results || geoData.results.length === 0)
+🎯 کاربرد
+
+جلوگیری از خطای شهر نامعتبر
+
+🟢 Template Literals
+🔥 23. Template Literal
+📌 ساختار
+`text ${variable}`
+💡 معنی
+
+ساخت رشته‌های داینامیک
+
+🧪 مثال
+let geoUrl =
+`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`;
+🎯 کاربرد
+ساخت URL
+ساخت HTML
+نمایش داده‌ها
+🟢 Local Storage
+🔥 24. setItem()
+📌 ساختار
+localStorage.setItem(key,value)
+🧪 مثال
+localStorage.setItem("lastCity", city);
+🎯 کاربرد
+
+ذخیره آخرین شهر جستجو شده
+
+🔥 25. getItem()
+📌 ساختار
+localStorage.getItem(key)
+🧪 مثال
+let savedCity = localStorage.getItem("lastCity");
+🎯 کاربرد
+
+بازیابی آخرین شهر ذخیره شده
+
+// Get DOM elements
+let cityInput = document.querySelector("#cityInput");
+let searchBtn = document.querySelector("#searchBtn");
+let weatherBox = document.querySelector("#weatherBox");
+
+// Main function to fetch and display weather data
+async function getWeather() {
+
+    // Get city name from input
+    let city = cityInput.value;
+
+    // Check if input is empty
+    if (city === "") {
+        alert("Please enter a city name");
+        return;
+    }
+
+    // Show loading message while fetching data
+    weatherBox.innerHTML = "<h2>⏳ Loading...</h2>";
+
+    try {
+
+        // ==========================
+        // Step 1: Get city coordinates
+        // ==========================
+
+        // Create Geocoding API URL
+        let geoUrl =
+            `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`;
+
+        // Send request to Geocoding API
+        let geoResponse = await fetch(geoUrl);
+
+        // Convert response to JavaScript object
+        let geoData = await geoResponse.json();
+
+        // Check if city exists
+        if (!geoData.results || geoData.results.length === 0) {
+            alert("City not found");
+            return;
+        }
+
+        // Get latitude and longitude
+        let lat = geoData.results[0].latitude;
+        let lon = geoData.results[0].longitude;
+
+        // Save last searched city
+        localStorage.setItem("lastCity", city);
+
+        // ==========================
+        // Step 2: Get weather data
+        // ==========================
+
+        // Create Weather API URL
+        let weatherUrl =
+            `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,relative_humidity_2m,weather_code`;
+
+        // Send request to Weather API
+        let weatherResponse = await fetch(weatherUrl);
+
+        // Convert response to JavaScript object
+        let weatherData = await weatherResponse.json();
+
+        // ==========================
+        // Step 3: Process weather data
+        // ==========================
+
+        // Get weather code
+        let weatherCode = weatherData.current.weather_code;
+
+        // Variable for readable weather status
+        let weatherStatus = "";
+
+        // Get temperature
+        let temp = weatherData.current.temperature_2m;
+
+        // Convert weather code to readable text
+        if (weatherCode === 0) {
+            weatherStatus = "☀️ Clear Sky";
+        }
+        else if (weatherCode === 1) {
+            weatherStatus = "🌤️ Mainly Clear";
+        }
+        else if (weatherCode === 2) {
+            weatherStatus = "⛅ Partly Cloudy";
+        }
+        else if (weatherCode === 3) {
+            weatherStatus = "☁️ Overcast";
+        }
+        else if (weatherCode === 61) {
+            weatherStatus = "🌧️ Rain";
+        }
+        else if (weatherCode === 71) {
+            weatherStatus = "❄️ Snow";
+        }
+        else if (weatherCode === 95) {
+            weatherStatus = "⛈️ Thunderstorm";
+        }
+        else {
+            weatherStatus = "❓ Unknown";
+        }
+
+        // ==========================
+        // Step 4: Update UI
+        // ==========================
+
+        // Style weather box
+        weatherBox.style.textAlign = "center";
+        weatherBox.style.paddingTop = "40px";
+
+        // Display weather information
+        weatherBox.innerHTML = `
+        <h1 class="city-name">📍${city}</h1>
+
+        <br>
+        🌡️ Temperature: ${weatherData.current.temperature_2m}°C
+
+        <br>
+        💨 Wind Speed: ${weatherData.current.wind_speed_10m} km/h
+
+        <br>
+        🌍 Longitude: ${weatherData.longitude}
+
+        <br>
+        🌍 Latitude: ${weatherData.latitude}
+
+        <br>
+        💧 Humidity: ${weatherData.current.relative_humidity_2m}%
+
+        <br>
+        🌤️ Weather: ${weatherStatus}
+        `;
+
+        // ==========================
+        // Step 5: Change color based on temperature
+        // ==========================
+
+        if (temp >= 30) {
+            weatherBox.style.backgroundColor = "red";
+        }
+        else if (temp >= 15) {
+            weatherBox.style.backgroundColor = "orange";
+        }
+        else {
+            weatherBox.style.backgroundColor = "lightblue";
+        }
+
+    }
+    catch (error) {
+
+        // Show error message
+        weatherBox.innerHTML =
+            "❌ Failed to load weather data";
+
+        // Print error in console
+        console.log(error);
+    }
+}
+
+// ==========================
+// Load last searched city
+// ==========================
+
+let savedCity =
+    localStorage.getItem("lastCity");
+
+if (savedCity) {
+    cityInput.value = savedCity;
+    getWeather();
+}
+
+// Search button click event
+searchBtn.addEventListener("click", function () {
+    getWeather();
+});
+
+// Search when Enter key is pressed
+cityInput.addEventListener("keydown", function (event) {
+
+    if (event.key === "Enter") {
+        getWeather();
+    }
+
+});
